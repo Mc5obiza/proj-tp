@@ -1,0 +1,16 @@
+spring:
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: 'melkiayoub724@gmail.com'
+    password: 'etfo oaog hsyh llzc'
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+notification:
+  mail:
+    enabled: true

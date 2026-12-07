@@ -1,0 +1,7 @@
+.git
+.idea
+.junie
+target
+data
+*.env
+.env*

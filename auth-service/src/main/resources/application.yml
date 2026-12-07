@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: jdbc:h2:file:./data/authdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: false
+
+server:
+  port: 8082
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+jwt:
+  secret: ${JWT_SECRET:dev-only-jwt-secret-change-before-deployment-2026}
+  expiration-ms: 3600000
+
+auth:
+  admin:
+    email: ${ADMIN_EMAIL:admin@medapp.local}
+    password: ${ADMIN_PASSWORD:Admin12345!}
+    first-name: ${ADMIN_FIRST_NAME:System}
+    last-name: ${ADMIN_LAST_NAME:Administrator}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  h2:
+    console:
+      enabled: true

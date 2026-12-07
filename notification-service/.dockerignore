@@ -1,0 +1,7 @@
+.git
+.idea
+target
+**/target
+
+# This file contains credentials; mount it at runtime instead of baking it into the image.
+src/main/java/com/medapp/notification/config/application.yml

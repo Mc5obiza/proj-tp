@@ -1,0 +1,115 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    discovery:
+      enabled: true
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+          routes:
+            - id: auth-service-api-docs
+              uri: lb://auth-service
+              order: -10
+              predicates:
+                - Path=/auth/v3/api-docs,/auth/v3/api-docs/**
+              filters:
+                - StripPrefix=1
+            - id: auth-service-swagger-ui
+              uri: lb://auth-service
+              order: -10
+              predicates:
+                - Path=/auth/swagger-ui/**,/auth/swagger-ui.html
+              filters:
+                - StripPrefix=1
+            - id: doctor-service-api-docs
+              uri: lb://doctor-service
+              order: -10
+              predicates:
+                - Path=/doctors/v3/api-docs,/doctors/v3/api-docs/**
+              filters:
+                - StripPrefix=1
+            - id: doctor-service-swagger-ui
+              uri: lb://doctor-service
+              order: -10
+              predicates:
+                - Path=/doctors/swagger-ui/**,/doctors/swagger-ui.html
+              filters:
+                - StripPrefix=1
+            - id: appointment-service-api-docs
+              uri: lb://appointment-service
+              order: -10
+              predicates:
+                - Path=/appointments/v3/api-docs,/appointments/v3/api-docs/**
+              filters:
+                - StripPrefix=1
+            - id: appointment-service-swagger-ui
+              uri: lb://appointment-service
+              order: -10
+              predicates:
+                - Path=/appointments/swagger-ui/**,/appointments/swagger-ui.html
+              filters:
+                - StripPrefix=1
+            - id: notification-service-api-docs
+              uri: lb://notification-service
+              order: -10
+              predicates:
+                - Path=/notifications/v3/api-docs,/notifications/v3/api-docs/**
+              filters:
+                - StripPrefix=1
+            - id: notification-service-swagger-ui
+              uri: lb://notification-service
+              order: -10
+              predicates:
+                - Path=/notifications/swagger-ui/**,/notifications/swagger-ui.html
+              filters:
+                - StripPrefix=1
+            - id: auth-service
+              uri: lb://auth-service
+              predicates:
+                - Path=/auth/**
+            - id: doctor-service
+              uri: lb://doctor-service
+              predicates:
+                - Path=/doctors/**
+            - id: doctor-slots
+              uri: lb://doctor-service
+              predicates:
+                - Path=/slots/**
+            - id: appointment-service
+              uri: lb://appointment-service
+              predicates:
+                - Path=/appointments/**
+            - id: notification-service
+              uri: lb://notification-service
+              predicates:
+                - Path=/notifications/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+
+jwt:
+  secret: ${JWT_SECRET:medapp-development-secret-key-change-before-production-2026}
+
+# Optional rate limiting: add spring-boot-starter-data-redis-reactive and configure
+# a RequestRateLimiter filter with a RedisRateLimiter when Redis is available.

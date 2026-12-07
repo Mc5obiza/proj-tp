@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: doctor-service
+  datasource:
+    url: jdbc:h2:file:./data/doctordb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  h2:
+    console:
+      enabled: false
+  cloud:
+    discovery:
+      enabled: true
+server:
+  port: 8083
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+jwt:
+  secret: ${JWT_SECRET:local-development-jwt-secret-change-me-32chars}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  h2:
+    console:
+      enabled: true

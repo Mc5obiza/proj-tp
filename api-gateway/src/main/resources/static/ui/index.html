@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f4">
+    <title>MedApp | Care, connected</title>
+    <link rel="stylesheet" href="/ui/styles.css">
+    <script src="/ui/app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/ui/index.html" aria-label="MedApp home">
+            <span class="brand-mark">M</span>
+            <span>med<span class="brand-accent">app</span></span>
+        </a>
+        <div class="topbar-right">
+            <span id="session-label" class="session-label">Not signed in</span>
+            <button id="logout-button" class="button button-quiet hidden" type="button">Sign out</button>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="intro">
+            <div>
+                <p class="eyebrow">A MORE CONNECTED CARE EXPERIENCE</p>
+                <h1 id="hero-title">Care that keeps<br><span>moving forward.</span></h1>
+                <p id="hero-copy" class="intro-copy">Find a doctor, book a visit, and keep your care organized in one place.</p>
+            </div>
+            <div class="intro-art" aria-hidden="true"><span>+</span><i></i><b></b></div>
+        </section>
+
+        <div id="notice" class="notice hidden" role="status" aria-live="polite"></div>
+
+        <section id="auth-section" class="panel auth-panel">
+            <div class="section-heading">
+                <div><p class="eyebrow">GET STARTED</p><h2>Welcome to MedApp</h2></div>
+                <span class="pill">Secure access</span>
+            </div>
+            <div class="auth-grid">
+                <form id="login-form" class="form-card">
+                    <h3>Sign in</h3>
+                    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+                    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+                    <button class="button button-primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+                </form>
+                <form id="register-form" class="form-card">
+                    <h3>Create an account</h3>
+                    <div class="form-row">
+                        <label>First name<input name="firstName" autocomplete="given-name" required maxlength="100"></label>
+                        <label>Last name<input name="lastName" autocomplete="family-name" required maxlength="100"></label>
+                    </div>
+                    <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+                    <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+                    <label>Account type<select name="role" required><option value="PATIENT">Customer / Patient</option><option value="MEDECIN">Doctor</option></select></label>
+                    <p class="field-hint">Administrator accounts are created by your organization.</p>
+                    <button class="button button-secondary" type="submit">Create account <span aria-hidden="true">→</span></button>
+                </form>
+            </div>
+        </section>
+
+        <section id="workspace" class="workspace hidden">
+            <div class="welcome-row">
+                <div><p id="workspace-kicker" class="eyebrow">YOUR MEDAPP WORKSPACE</p><h2 id="welcome-title">Welcome back</h2></div>
+                <button id="refresh-all" class="button button-outline" type="button">Refresh workspace</button>
+            </div>
+
+            <div class="dashboard-grid shared-tools">
+                <section class="panel" aria-labelledby="account-title">
+                    <div class="section-heading compact"><div><p class="eyebrow">PROFILE</p><h2 id="account-title">Account details</h2></div><span id="role-pill" class="pill"></span></div>
+                    <div id="account-details" class="data-box"><p class="muted">Loading your profile…</p></div>
+                </section>
+                <section class="panel notifications-panel" aria-labelledby="notifications-title">
+                    <div class="section-heading compact"><div><p class="eyebrow">UPDATES</p><h2 id="notifications-title">Notifications</h2></div></div>
+                    <div class="toolbar">
+                        <button id="notification-stream-toggle" class="button button-small button-outline hidden" type="button">Start live feed</button>
+                        <form id="all-notifications-form" class="inline-form hidden">
+                            <input name="type" aria-label="Notification type filter" placeholder="Type (optional)">
+                            <button class="button button-small button-outline" type="submit">View all</button>
+                        </form>
+                    </div>
+                    <div id="notification-list" class="item-list"><p class="muted">Sign in to see notifications for your account.</p></div>
+                </section>
+            </div>
+
+            <section class="panel role-section" data-role="PATIENT,ADMIN" aria-labelledby="doctors-title">
+                <div class="section-heading"><div><p class="eyebrow">YOUR CARE TEAM</p><h2 id="doctors-title">Find a doctor</h2></div></div>
+                <form id="doctor-search-form" class="toolbar search-toolbar">
+                    <label class="search-field">Specialty<input name="specialty" placeholder="e.g. Cardiology"></label>
+                    <button class="button button-primary" type="submit">Search doctors</button>
+                </form>
+                <div id="doctor-results" class="card-grid"><p class="muted">Loading the doctor directory…</p></div>
+            </section>
+
+            <section class="panel role-section" data-role="PATIENT" aria-labelledby="availability-title">
+                <div class="section-heading"><div><p class="eyebrow">BOOK A VISIT</p><h2 id="availability-title">Choose a time</h2></div></div>
+                <form id="availability-form" class="toolbar">
+                    <input name="doctorId" type="hidden">
+                    <label class="search-field">Selected doctor<input id="selected-doctor-label" value="Choose a doctor above" readonly></label>
+                    <label class="search-field short-field">Date<input name="date" type="date" required></label>
+                    <button class="button button-primary" type="submit">Find times</button>
+                </form>
+                <div id="slot-results" class="item-list"><p class="muted">Choose a doctor and date to see available times.</p></div>
+                <form id="booking-form" class="booking-form subsection">
+                    <input name="doctorId" type="hidden">
+                    <input name="slotId" type="hidden">
+                    <div class="selected-slot-row">
+                        <p id="selected-slot-label" class="muted">Select an available time to continue.</p>
+                    </div>
+                    <label class="full-width">Reason for visit<textarea name="reason" rows="2" maxlength="1000" placeholder="What would you like the doctor to know?"></textarea></label>
+                    <button class="button button-primary" type="submit" disabled>Confirm appointment</button>
+                </form>
+            </section>
+
+            <section class="panel role-section" data-role="PATIENT" aria-labelledby="patient-appointments-title">
+                <div class="section-heading"><div><p class="eyebrow">YOUR VISITS</p><h2 id="patient-appointments-title">Appointments</h2></div></div>
+                <div id="patient-appointment-results" class="item-list"><p class="muted">Your appointments will appear here.</p></div>
+            </section>
+
+            <section class="panel role-section" data-role="MEDECIN" aria-labelledby="doctor-workspace-title">
+                <div class="section-heading"><div><p class="eyebrow">CLINICAL WORKSPACE</p><h2 id="doctor-workspace-title">Your practice</h2></div></div>
+                <div id="doctor-profile" class="data-box"><p class="muted">Loading your doctor profile…</p></div>
+                <div class="dashboard-grid doctor-tools">
+                    <section class="subpanel" aria-labelledby="doctor-slots-title">
+                        <h3 id="doctor-slots-title">Manage availability</h3>
+                        <form id="slot-form" class="form-grid">
+                            <input name="doctorId" type="hidden" disabled>
+                            <label>Start time<input name="startTime" type="datetime-local" required disabled></label>
+                            <label>End time<input name="endTime" type="datetime-local" required disabled></label>
+                            <button class="button button-secondary" type="submit" disabled>Create time slot</button>
+                        </form>
+                        <form id="doctor-availability-form" class="toolbar availability-filter">
+                            <label class="search-field">Available slots on<input name="date" type="date" required disabled></label>
+                            <button class="button button-outline" type="submit" disabled>View availability</button>
+                        </form>
+                        <div id="doctor-slot-results" class="item-list"><p class="muted">Your open slots will appear here.</p></div>
+                    </section>
+                    <section class="subpanel" aria-labelledby="doctor-appointments-title">
+                        <div class="section-heading compact"><div><h3 id="doctor-appointments-title">Your appointments</h3></div><button id="doctor-appointments-refresh" class="button button-small button-outline" type="button" disabled>Refresh</button></div>
+                        <p class="field-hint">Only you can view and update these notes. Patients cannot see them.</p>
+                        <div id="doctor-appointment-results" class="item-list"><p class="muted">Your appointment list will appear here.</p></div>
+                    </section>
+                </div>
+            </section>
+
+            <section class="panel role-section" data-role="ADMIN" aria-labelledby="admin-doctors-title">
+                <div class="section-heading"><div><p class="eyebrow">ADMINISTRATION</p><h2 id="admin-doctors-title">Doctor records</h2></div></div>
+                <div id="doctor-admin" class="subsection">
+                    <h3>Manage doctor profiles</h3>
+                    <form id="doctor-form" class="form-grid">
+                        <input name="id" type="hidden">
+                        <label>User ID<input name="userId" type="number" min="1" required></label>
+                        <label>First name<input name="firstName" required></label>
+                        <label>Last name<input name="lastName" required></label>
+                        <label>Specialty<input name="specialty" required></label>
+                        <label>Email<input name="email" type="email" required></label>
+                        <label>Phone<input name="phone" required></label>
+                        <div class="form-actions"><button class="button button-primary" type="submit">Save doctor</button><button id="doctor-form-reset" class="button button-quiet" type="button">Clear form</button></div>
+                    </form>
+                </div>
+            </section>
+            <footer class="page-footer">MedApp · A more connected care experience</footer>
+        </section>
+    </main>
+</body>
+</html>
